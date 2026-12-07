@@ -1,0 +1,311 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", "Vazirmatn", sans-serif;
+  --font-sans: "DM Sans", "Vazirmatn", sans-serif;
+  --font-persian: "Vazirmatn", "Bricolage Grotesque", "DM Sans", sans-serif;
+  --font-persian-display: "Estedad", "Vazirmatn", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-pastel-lavender: var(--pastel-lavender);
+  --color-pastel-blush: var(--pastel-blush);
+  --color-pastel-periwinkle: var(--pastel-periwinkle);
+  --color-pastel-mint: var(--pastel-mint);
+  --color-sparkle-violet: var(--sparkle-violet);
+  --color-sparkle-gold: var(--sparkle-gold);
+  --color-figma-blue: var(--figma-blue);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.985 0.011 298);
+  --foreground: oklch(0.22 0.055 292);
+  --card: oklch(0.996 0.006 298);
+  --card-foreground: oklch(0.22 0.055 292);
+  --popover: oklch(0.996 0.006 298);
+  --popover-foreground: oklch(0.22 0.055 292);
+  --primary: oklch(0.49 0.19 294);
+  --primary-foreground: oklch(0.99 0.005 298);
+  --secondary: oklch(0.945 0.036 296);
+  --secondary-foreground: oklch(0.32 0.11 294);
+  --muted: oklch(0.955 0.022 296);
+  --muted-foreground: oklch(0.47 0.05 294);
+  --accent: oklch(0.93 0.048 332);
+  --accent-foreground: oklch(0.32 0.1 312);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.90 0.032 296);
+  --input: oklch(0.91 0.03 296);
+  --ring: oklch(0.62 0.17 294);
+  --pastel-lavender: oklch(0.935 0.045 296);
+  --pastel-blush: oklch(0.942 0.042 346);
+  --pastel-periwinkle: oklch(0.938 0.038 268);
+  --pastel-mint: oklch(0.95 0.032 170);
+  --sparkle-violet: oklch(0.64 0.19 296);
+  --sparkle-gold: oklch(0.82 0.13 84);
+  --figma-blue: oklch(0.60 0.21 255);
+  --chart-1: oklch(0.62 0.19 294);
+  --chart-2: oklch(0.74 0.14 336);
+  --chart-3: oklch(0.68 0.15 262);
+  --chart-4: oklch(0.82 0.13 84);
+  --chart-5: oklch(0.76 0.12 175);
+  --sidebar: oklch(0.975 0.016 298);
+  --sidebar-foreground: oklch(0.22 0.055 292);
+  --sidebar-primary: oklch(0.49 0.19 294);
+  --sidebar-primary-foreground: oklch(0.99 0.005 298);
+  --sidebar-accent: oklch(0.945 0.036 296);
+  --sidebar-accent-foreground: oklch(0.32 0.11 294);
+  --sidebar-border: oklch(0.90 0.032 296);
+  --sidebar-ring: oklch(0.62 0.17 294);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Persian overrides live outside @layer so they beat Tailwind's utilities layer. */
+html[lang="fa"] body {
+  font-family: var(--font-persian);
+}
+
+html[lang="fa"] .font-display {
+  font-family: var(--font-persian-display);
+  letter-spacing: 0;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.78) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(14deg);
+  }
+}
+
+@keyframes float-soft {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@utility bg-pastel-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+@utility bg-sparkle-hero {
+  background-image:
+    radial-gradient(circle at 14% 22%, color-mix(in oklab, var(--pastel-blush) 82%, transparent) 0%, transparent 44%),
+    radial-gradient(circle at 86% 24%, color-mix(in oklab, var(--pastel-periwinkle) 78%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 50% 88%, color-mix(in oklab, var(--pastel-lavender) 80%, transparent) 0%, transparent 48%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+@utility bg-sparkle-cta {
+  background-image:
+    radial-gradient(circle at 12% 18%, color-mix(in oklab, var(--pastel-blush) 90%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, color-mix(in oklab, var(--pastel-periwinkle) 90%, transparent) 0%, transparent 48%),
+    linear-gradient(135deg, color-mix(in oklab, var(--pastel-lavender) 85%, white), color-mix(in oklab, var(--pastel-blush) 65%, white));
+}
+
+@utility glass-pastel {
+  background: color-mix(in oklab, var(--card) 84%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in oklab, var(--primary) 14%, transparent);
+  box-shadow: 0 12px 34px -16px color-mix(in oklab, var(--primary) 24%, transparent);
+}
+
+@utility animate-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@utility animate-float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+@utility animate-shimmer-bar {
+  animation: shimmer-slide 2.2s ease-in-out infinite;
+}
+
+@utility animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+@utility animate-cursor-blink {
+  animation: cursor-blink 1.1s step-end infinite;
+}
+
+@utility figma-box {
+  position: relative;
+  border: 1.5px solid var(--figma-blue);
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+}
+
+.cursor-sparkle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  clip-path: polygon(50% 0%, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0% 50%, 38% 37%);
+}
+
+html[lang="fa"] #home h1 {
+  font-size: 2.25rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  html[lang="fa"] #home h1 { font-size: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle, .animate-cursor-blink, .animate-marquee,
+  .animate-float-soft, .animate-shimmer-bar { animation: none; }
+  html { scroll-behavior: auto; }
+}
