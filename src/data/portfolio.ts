@@ -212,10 +212,10 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: { en: "Coursera · 4 Certificates Earned", fa: "Coursera · ۴ گواهینامه دریافت‌شده" },
     period: { en: "2025 to Present", fa: "۲۰۲۵ – در حال ادامه" },
     links: [
-      { label: { en: "Cert 1", fa: "گواهینامه ۱" }, url: "https://coursera.org/share/34991717670f429eca3cd2bba2768e16" },
-      { label: { en: "Cert 2", fa: "گواهینامه ۲" }, url: "https://coursera.org/share/7ca156bbd1dfaa3c9c2fb06ec1460d50" },
-      { label: { en: "Cert 3", fa: "گواهینامه ۳" }, url: "https://drive.google.com/file/d/1VNfaDeZ8-hvaMx34-hcNaxSIZL5U3JkY/view?usp=sharing" },
-      { label: { en: "Cert 4", fa: "گواهینامه ۴" }, url: "https://drive.google.com/file/d/1xKfd572ABckKWuzlSABjAPs8RwTTXg2u/view?usp=sharing" },
+      { label: { en: "Cert 1", fa: "گواهینامه ۱" }, url: "https://drive.google.com/file/d/1HVi-AKtqP60Zl-IKNpCBdYMW3QLEg8Tm/view?usp=sharing" },
+      { label: { en: "Cert 2", fa: "گواهینامه ۲" }, url: "https://drive.google.com/file/d/1KnSSvwLXB9bVwz7-49AuuG4iLW8YM0vB/view?usp=sharing" },
+      { label: { en: "Cert 3", fa: "گواهینامه ۳" }, url: "https://drive.google.com/file/d/1MpFbQfgiMF-5dEr-CYgO4IP2VmLtGLxs/view?usp=sharing" },
+      { label: { en: "Cert 4", fa: "گواهینامه ۴" }, url: "https://drive.google.com/file/d/1diTF-KNxxcuXC7tb8FeylsTw5G2EJpHa/view?usp=sharing" },
     ],
   },
   {
@@ -245,7 +245,7 @@ export const CERTIFICATES: CertificateItem[] = [
     period: { en: "Completed 2020", fa: "تکمیل‌شده ۱۳۹۹" },
     links: [
       { label: { en: "Beginner", fa: "مقدماتی" }, url: "https://drive.google.com/file/d/1xKfd572ABckKWuzlSABjAPs8RwTTXg2u/view?usp=sharing" },
-      { label: { en: "Advanced", fa: "پیشرفته" }, url: "https://drive.google.com/file/d/1dMZ8otYvJz50-EV7Utw2IRZJiKnMChiW/view?usp=sharing" },
+      { label: { en: "Advanced", fa: "پیشرفته" }, url: "https://drive.google.com/file/d/1na2TblyFh3m-RLK8kXnPkrrfBRNohqnn/view?usp=sharing" },
     ],
   },
 ];
